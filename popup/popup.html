@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Cookie Transfer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">🍪</div>
+        <div>
+          <div class="title">Cookie Transfer</div>
+          <div class="subtitle">Copy cookies between local URLs</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="grid2">
+        <div class="field">
+          <label>Source URL</label>
+          <div class="inputRow">
+            <input id="sourceUrl" placeholder="http://localhost:3000" />
+            <button id="useTabAsSource" class="btn ghost" title="Use current tab">
+              Use Tab
+            </button>
+          </div>
+          <div class="hint">ดึง cookies ตาม hostname ของ Source</div>
+        </div>
+
+        <div class="field">
+          <label>Target URL</label>
+          <input id="targetUrl" placeholder="http://localhost:4000" />
+          <div class="hint">นำ cookies ไป set ให้ hostname ของ Target</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="loadCookies" class="btn primary">Load Cookies</button>
+        <button id="selectAll" class="btn">Select All</button>
+        <button id="selectNone" class="btn">Select None</button>
+        <button id="transferSelected" class="btn success">Transfer Selected</button>
+        
+        <button id="loadLocalStorage" class="btn primary">Load LocalStorage</button>
+        <button id="transferLocalStorage" class="btn success">Transfer LocalStorage</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="field grow">
+          <label class="srOnly">Search</label>
+          <input id="search" placeholder="Search cookie name..." />
+        </div>
+        <div class="pill" id="countPill">0 cookies</div>
+      </div>
+
+      <div class="tableWrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="colCheck"></th>
+              <th>Name</th>
+              <th>Domain</th>
+              <th>Path</th>
+              <th class="colFlags">Flags</th>
+            </tr>
+          </thead>
+          <tbody id="cookieTbody">
+            <tr>
+              <td colspan="5" class="empty">ยังไม่มีข้อมูล — กด “Load Cookies”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="statusHead">
+        <div class="statusTitle">Status</div>
+        <button id="clearLog" class="btn ghost small">Clear</button>
+      </div>
+      <pre id="log" class="log"></pre>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
